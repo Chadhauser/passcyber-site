@@ -1,0 +1,63 @@
+// api/ai-enquiry.js: the enquiry form on https://www.edwardsbros.co.uk/ai-setup.html (Edwards Bros' own page; PassCyber is a
+// trading name of the same company). It sits here because this project's email settings already reach the right inbox.
+// It answers ok ONLY when the email was accepted. Any failure is an error the page shows; nothing personal is logged.
+const ORIGINS = ['https://www.edwardsbros.co.uk', 'https://edwardsbros.co.uk'];
+const RATE = new Map();
+const WINDOW_MS = 60 * 60 * 1000;
+const MAX_PER_IP = 6;
+
+const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, ' ').trim().slice(0, max);
+const line = (v, max) => clean(v, max).replace(/\s+/g, ' ');
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) && e.length <= 254;
+
+export default async function handler(req, res) {
+  const origin = req.headers.origin;
+  res.setHeader('Access-Control-Allow-Origin', ORIGINS.includes(origin) ? origin : ORIGINS[0]);
+  res.setHeader('Vary', 'Origin');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+  const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const now = Date.now();
+  const hits = (RATE.get(ip) || []).filter(t => now - t < WINDOW_MS);
+  if (hits.length >= MAX_PER_IP) return res.status(429).json({ error: 'Too many enquiries' });
+  hits.push(now);
+  RATE.set(ip, hits);
+
+  let b = req.body;
+  if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = null; } }
+  if (!b || typeof b !== 'object') return res.status(400).json({ error: 'Bad request' });
+  if (line(b.company_website, 100)) return res.status(200).json({ ok: true });   // hidden field only bots fill in
+
+  const e = {
+    name: line(b.name, 100), email: line(b.email, 254).toLowerCase(), phone: line(b.phone, 40), business: line(b.business, 120),
+    town: line(b.town, 80), staff: line(b.staff, 20), job: clean(b.job, 1500), source: line(b.source, 300)
+  };
+  if (!e.name || !e.business || !e.job) return res.status(400).json({ error: 'Name, business and the job are needed' });
+  if (!validEmail(e.email)) return res.status(400).json({ error: 'A valid email is needed' });
+
+  const { RESEND_API_KEY, NOTIFY_EMAIL, FROM_EMAIL } = process.env;
+  let sent = false;
+  if (RESEND_API_KEY && NOTIFY_EMAIL && FROM_EMAIL) {
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(8000),
+        body: JSON.stringify({
+          from: FROM_EMAIL, to: NOTIFY_EMAIL, reply_to: e.email,
+          subject: `AI set-up enquiry - ${e.business} - ${e.name}`,
+          text: [`${e.name}, ${e.business}${e.town ? `, ${e.town}` : ''}`, `Staff: ${e.staff || 'not given'}`, `Email: ${e.email}`, `Phone: ${e.phone || 'not given'}`, '',
+            'The job they most want off their desk:', e.job, '', `Came from: ${e.source || 'not recorded'}`, `Sent: ${new Date().toISOString()}`, '', 'Reply to this email to reach them directly.'].join('\n')
+        })
+      });
+      sent = r.ok;
+      if (!sent) console.error('AI enquiry not sent: mail service answered', r.status);
+    } catch (err) {
+      console.error('AI enquiry not sent:', err.name);
+    }
+  } else console.error('AI enquiry not sent: mail settings missing');
+  return sent ? res.status(200).json({ ok: true }) : res.status(502).json({ error: 'Could not send' });
+}
