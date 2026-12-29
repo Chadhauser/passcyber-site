@@ -2,7 +2,7 @@
 > PassCyber gets UK small businesses through their customers' supplier checks: Cyber Essentials, MOD Defence Cyber Certification Level 0, supplier security questionnaires, and penetration testing or Cyber Essentials Plus through CREST-accredited testers. One fixed price, in writing. Run by a chartered management accountant and IASME-qualified Cyber Essentials and Cyber Assurance assessor. A trading name of Edwards Bros (Spaldwick) Ltd, company 00598511.
 
 ## Services and prices (plus VAT)
-- [Cyber Essentials, done for you](https://passcyber.co.uk/#offer): £795 (under 10 people), £995 (10-49), £1,295 (50-249), IASME assessment fee included; renewals from £595; if it does not pass, fixed and resubmitted free
+- [Cyber Essentials, done for you](https://passcyber.co.uk/#offer): first certificate £555 (under 10 people), £665 (10-49), £920 (50-249) with the government First Step Fund paying 75% of the IASME fee (until March 2027); £795 / £995 / £1,295 if held in the last four years; IASME assessment fee included; renewals from £595; if it does not pass, fixed and resubmitted free
 - [MOD Level 0 readiness](https://passcyber.co.uk/dcc): £495 fixed
 - [Supplier security questionnaires](https://passcyber.co.uk/questionnaire): £295 each, returned within 5 working days
 - [Penetration testing and Cyber Essentials Plus](https://passcyber.co.uk/testing): quoted per scope, carried out by CREST-accredited testers under our management

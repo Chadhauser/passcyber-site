@@ -47,6 +47,10 @@
   .btn-line{border:1.5px solid var(--ink);color:var(--ink)}
   .btn-line:hover{background:var(--ink);color:var(--paper)}
 
+  .creds{padding:18px 0;border-bottom:1px solid var(--line)}
+  .creds__lbl{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin-bottom:10px}
+  .creds ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .creds li{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;border:1px solid var(--ink);padding:6px 12px;border-radius:2px;background:var(--card)}
   .stamp{margin:44px 0 10px;display:flex;justify-content:center}
   .hero .wrap{display:grid;gap:8px;align-items:center}
   @media(min-width:900px){
@@ -114,7 +118,7 @@
   footer .legal{font-size:11.5px;color:rgba(238,241,238,.45);margin-top:18px;max-width:64ch}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "PassCyber", "url": "https://passcyber.co.uk/", "description": "Cyber Essentials certification done for you at one all-in price including the IASME certification fee. If it does not pass, we fix it and resubmit free.", "areaServed": "GB", "parentOrganization": {"@type": "Organization", "name": "Edwards Bros (Spaldwick) Ltd", "url": "https://www.edwardsbros.co.uk/"}, "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cyber Essentials certification, done for you", "serviceType": "Cyber Essentials certification"}}, "knowsAbout": ["Cyber Essentials", "Cyber Essentials Plus", "IASME Cyber Assurance"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Cyber Essentials cost?", "acceptedAnswer": {"@type": "Answer", "text": "With PassCyber it is a fixed £795 plus VAT for organisations with fewer than 10 people, £995 for 10 to 49 and £1,295 for 50 to 249. That covers preparing and checking the whole submission and the IASME assessment fee. Renewals start at £595 plus VAT."}}, {"@type": "Question", "name": "How long does Cyber Essentials take?", "acceptedAnswer": {"@type": "Answer", "text": "Most small organisations are ready to submit within one to two weeks once the fixes are done. The free readiness check at passcyber.co.uk/check shows in two minutes what would fail today."}}, {"@type": "Question", "name": "What makes a Cyber Essentials application fail?", "acceptedAnswer": {"@type": "Answer", "text": "Under the current question set two things fail a submission outright: a cloud service such as email or accounting software without two-step login, and security updates not applied within 14 days of release."}}, {"@type": "Question", "name": "What is MOD Defence Cyber Certification Level 0?", "acceptedAnswer": {"@type": "Answer", "text": "It is the entry level of the MOD's Defence Cyber Certification and builds on Cyber Essentials. The MOD has asked its suppliers to reach Level 0 by 31 December 2026. That is a request, not a legal requirement. PassCyber offers Level 0 readiness for a fixed £495 plus VAT."}}, {"@type": "Question", "name": "A customer sent us a security questionnaire. Can someone fill it in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PassCyber completes supplier security questionnaires from your Cyber Essentials answers for a fixed £295 plus VAT, returned within 5 working days. You check it and send it to your customer."}}, {"@type": "Question", "name": "How long does a Cyber Essentials certificate last?", "acceptedAnswer": {"@type": "Answer", "text": "12 months. Most customers and contracts expect it to be renewed every year without a gap."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does Cyber Essentials cost?", "acceptedAnswer": {"@type": "Answer", "text": "For a first certificate, with the government's First Step Fund paying 75% of the IASME fee, PassCyber is a fixed £555 plus VAT for organisations with fewer than 10 people, £665 for 10 to 49 and £920 for 50 to 249. That covers preparing and checking the whole submission and the IASME fee. Organisations that have held Cyber Essentials in the last four years pay £795, £995 or £1,295. Renewals start at £595 plus VAT. The fund runs until March 2027 or until the money runs out."}}, {"@type": "Question", "name": "How long does Cyber Essentials take?", "acceptedAnswer": {"@type": "Answer", "text": "Most small organisations are ready to submit within one to two weeks once the fixes are done. The free readiness check at passcyber.co.uk/check shows in two minutes what would fail today."}}, {"@type": "Question", "name": "What makes a Cyber Essentials application fail?", "acceptedAnswer": {"@type": "Answer", "text": "Under the current question set two things fail a submission outright: a cloud service such as email or accounting software without two-step login, and security updates not applied within 14 days of release."}}, {"@type": "Question", "name": "What is MOD Defence Cyber Certification Level 0?", "acceptedAnswer": {"@type": "Answer", "text": "It is the entry level of the MOD's Defence Cyber Certification and builds on Cyber Essentials. The MOD has asked its suppliers to reach Level 0 by 31 December 2026. That is a request, not a legal requirement. PassCyber offers Level 0 readiness for a fixed £495 plus VAT."}}, {"@type": "Question", "name": "A customer sent us a security questionnaire. Can someone fill it in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. PassCyber completes supplier security questionnaires from your Cyber Essentials answers for a fixed £295 plus VAT, returned within 5 working days. You check it and send it to your customer."}}, {"@type": "Question", "name": "How long does a Cyber Essentials certificate last?", "acceptedAnswer": {"@type": "Answer", "text": "12 months. Most customers and contracts expect it to be renewed every year without a gap."}}]}</script>
 </head>
 <body>
 
@@ -155,9 +159,22 @@
 
 <div class="strip">
   <div class="wrap">
-    <span><span class="d"></span> One all-in price, certification fee included</span>
+    <span><span class="d"></span> First certificate from £555 all-in, with 75% government funding</span>
     <span><span class="d"></span> If it doesn't pass, we fix &amp; resubmit free</span>
     <span><span class="d"></span> About twenty minutes of your time</span>
+  </div>
+</div>
+
+<div class="creds">
+  <div class="wrap">
+    <span class="creds__lbl">Held by Edwards Bros (Spaldwick) Ltd, trading as PassCyber</span>
+    <ul>
+      <li>Cyber Essentials certified</li>
+      <li>IASME Cyber Assurance Level 1</li>
+      <li>IASME Quality Principles</li>
+      <li>Bloom accredited supplier</li>
+      <li>ICO registered ZA900683</li>
+    </ul>
   </div>
 </div>
 
@@ -187,9 +204,9 @@
         <p style="max-width:60ch">And because the certificate renews every year, we handle the renewal too — so you never lose it at the moment a contract depends on it.</p>
       </div>
       <div class="price">
-        <div class="amt">£795 <small>total for organisations under 10 people, plus VAT</small></div>
+        <div class="amt">£555 <small>total for a first certificate, under 10 people, plus VAT</small></div>
         <div class="tiers" style="margin-bottom:12px">
-          IASME assessment fee £320<br>
+          IASME assessment fee £80 <small>(government-funded, normally £320)</small><br>
           PassCyber support £475
         </div>
         <ul>
@@ -199,8 +216,10 @@
           <li>Plain-English guidance, no IT team needed</li>
         </ul>
         <div class="tiers">
-          <b>10–49 people</b> £995 (assessment £440 + support £555)<br>
-          <b>50–249 people</b> £1,295 (assessment £500 + support £795)<br>
+          <b>10–49 people</b> £665 (assessment £110 + support £555)<br>
+          <b>50–249 people</b> £920 (assessment £125 + support £795)<br>
+          <small>First certificate prices use the government's Cyber Essentials First Step Fund: 75% off the IASME fee for organisations that have not held Cyber Essentials in the last four years. It runs until March 2027 or until the money runs out, first come first served.</small><br>
+          <b>Held it in the last four years?</b> £795 / £995 / £1,295 by size (full IASME fee)<br>
           <b>Renewals</b> from £595 (assessment from £320 + support £275)<br>
           <small>All prices plus VAT.</small><br>
           <b>MOD supplier?</b> <a href="/dcc">Add Defence Cyber Certification Level 0</a><br>
@@ -294,7 +313,7 @@
     <div class="lbl">Common questions</div>
     <h2>Straight answers.</h2>
     <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;margin:26px 0 6px">How much does Cyber Essentials cost?</h3>
-    <p style="max-width:66ch">With PassCyber it is a fixed £795 plus VAT for organisations with fewer than 10 people, £995 for 10 to 49 and £1,295 for 50 to 249. That covers preparing and checking the whole submission and the IASME assessment fee. Renewals start at £595 plus VAT.</p>
+    <p style="max-width:66ch">For a first certificate, with the government's First Step Fund paying 75% of the IASME fee, PassCyber is a fixed £555 plus VAT for organisations with fewer than 10 people, £665 for 10 to 49 and £920 for 50 to 249. That covers preparing and checking the whole submission and the IASME fee. Organisations that have held Cyber Essentials in the last four years pay £795, £995 or £1,295. Renewals start at £595 plus VAT. The fund runs until March 2027 or until the money runs out.</p>
     <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;margin:26px 0 6px">How long does Cyber Essentials take?</h3>
     <p style="max-width:66ch">Most small organisations are ready to submit within one to two weeks once the fixes are done. The free readiness check at passcyber.co.uk/check shows in two minutes what would fail today.</p>
     <h3 style="font-family:'Space Grotesk',sans-serif;font-size:20px;margin:26px 0 6px">What makes a Cyber Essentials application fail?</h3>

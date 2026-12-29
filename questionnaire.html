@@ -57,6 +57,14 @@
 <li>You check the answers and send the questionnaire to your customer.</li>
 </ol>
 
+<h2>Free: see what your questionnaire is asking</h2>
+<p>Paste the questions below, one per line. This page sorts them in your own browser; nothing is sent or saved.</p>
+<div id="tri" style="display:grid;gap:10px;max-width:640px">
+  <textarea id="triq" aria-label="Questionnaire questions" placeholder="1. Do you have a firewall?&#10;2. Do you hold ISO 27001?&#10;3. Do you have an incident response plan?" style="padding:12px;font:inherit;min-height:150px"></textarea>
+  <button type="button" id="trigo" class="btn btn-go" style="padding:12px;font:inherit;cursor:pointer;justify-self:start">Sort my questions</button>
+  <div id="triout" aria-live="polite"></div>
+</div>
+
 <h2>No Cyber Essentials yet?</h2>
 <p>Most questionnaires ask for it anyway. We can prepare both together. <a href="/check">Take the free readiness check</a> to see where you stand.</p>
 
@@ -77,6 +85,30 @@
 </div>
 </div>
 </div>
+<script src="/triage.js"></script>
+<script>
+(function(){
+  var out=document.getElementById('triout');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  document.getElementById('trigo').addEventListener('click',function(){
+    var r=PCTriage.triage(document.getElementById('triq').value);
+    out.textContent='';
+    if(!r.total){out.appendChild(el('p',null,'Paste at least one question, one per line.'));return;}
+    out.appendChild(el('p',null,r.summary+'.'));
+    var groups=PCTriage.GROUPS.concat([PCTriage.OTHER]);
+    groups.forEach(function(g){
+      var its=r.items.filter(function(i){return i.group===g.id;});
+      if(!its.length)return;
+      var h=el('h3',null,g.label+' ('+its.length+')');h.style.marginTop='14px';out.appendChild(h);
+      out.appendChild(el('p',null,g.note));
+      var ul=el('ul');its.forEach(function(i){ul.appendChild(el('li',null,i.q));});out.appendChild(ul);
+    });
+    var d=document.getElementById('qdetail');
+    if(d && !d.value.trim()) d.value=('Questionnaire triage: '+r.summary).slice(0,400);
+    var p=el('p');var a=el('a',null,'Get a fixed quote to fill it in for you');a.href='#quote';p.appendChild(a);out.appendChild(p);
+  });
+})();
+</script>
 <script>
 document.getElementById('qform').addEventListener('submit',async function(e){
   e.preventDefault();
