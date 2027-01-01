@@ -118,7 +118,7 @@
   <div class="kicker">Free · Two minutes · No sign-up to see your result</div>
   <h1>Am I ready for DCC Level 0?</h1>
   <p>Ten questions. Eight come from the MOD's Level 0 Supplier Assurance Questionnaire published on GOV.UK. The other two check your Cyber Essentials scope, a common reason a Level 0 application stalls.</p>
-  <p class="note"><b>Is it compulsory?</b> The Ministry of Defence has asked all its suppliers to reach Defence Cyber Certification Level 0 by 31 December 2026. That is a request from the MOD, not a legal requirement. It only becomes binding if your contract says so, but primes are already asking their subcontractors for it.</p>
+  <p class="note"><b>Is it compulsory?</b> The Ministry of Defence asked all its suppliers to reach Defence Cyber Certification Level 0 by 31 December 2026, a date that has now passed. It is still a request from the MOD, not a legal requirement. It only becomes binding if your contract says so, but primes are already asking their subcontractors for it.</p>
   <div class="start"><button class="btn btn-go" onclick="start()">Start the check</button></div>
 </section>
 
@@ -189,8 +189,8 @@ const Q = [
    o:[["Yes, and we have tested it",0],["We have backups but have not tested them",1],["No / not sure",1]], gap:["nsr2","Put the resilience in place and test it","Back up what matters, write a short continuity plan and test both. A restore test and a short tabletop exercise are what an assessor will look for."]},
   {c:"Cyber Essentials scope check", t:"Does your Cyber Essentials cover every device and system used for your defence work?", h:"Level 0 requires Cyber Essentials for all business-critical systems in scope. A certificate that excludes the laptops or cloud services used on MOD work will not do.",
    o:[["Yes, the whole organisation is in scope",0],["Only part of the business is in scope",1],["Not sure / no certificate yet",1]], gap:["scope","Line up your Cyber Essentials scope","Your Cyber Essentials scope must cover everything used for the defence work. If it was scoped to part of the business, it may need re-scoping at renewal."]},
-  {c:"Cyber Essentials scope check", t:"Will your Cyber Essentials still be in date on 31 December 2026?", h:"If it expires before then, plan the renewal so there is no gap while you apply for Level 0.",
-   o:[["Yes",0],["No, it expires before then",1],["Not sure / no certificate yet",1]], gap:["date","Renew before 31 December","Book the renewal now so the certificate is in date when the DCC assessment is done."]}
+  {c:"Cyber Essentials scope check", t:"Will your Cyber Essentials stay in date until your DCC assessment is done?", h:"If it expires first, renew it early so there is no gap while you apply for Level 0.",
+   o:[["Yes",0],["No, it expires before that",1],["Not sure / no certificate yet",1]], gap:["date","Renew before you apply","Book the renewal now so the certificate is in date when the DCC assessment is done."]}
 ];
 
 let i=0; const ans=new Array(Q.length).fill(null);

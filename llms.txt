@@ -28,5 +28,5 @@
 ## Facts worth quoting
 - A Cyber Essentials certificate lasts 12 months.
 - Under the current question set, two things fail a submission outright: a cloud service without multi-factor authentication, and security updates not applied within 14 days.
-- The MOD has asked its suppliers to reach Defence Cyber Certification Level 0 by 31 December 2026; it is a request, not a legal requirement.
+- The MOD asked its suppliers to reach Defence Cyber Certification Level 0 by 31 December 2026, a date that has now passed; it is a request, not a legal requirement.
 - Contact: hello@passcyber.co.uk
