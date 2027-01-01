@@ -75,24 +75,28 @@ export default async function handler(req, res) {
       `Reply to this email to reach them directly.`
     ].join('\n');
 
-    try {
-      const r = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          from: process.env.FROM_EMAIL,
-          to: process.env.NOTIFY_EMAIL,
-          reply_to: email,
-          subject: `${label} - ${band || 'result'}${score === null ? '' : ' (' + score + ')'} - ${email}`,
-          text
-        })
-      });
-      results.emailed = r.ok;
-    } catch (e) {
-      results.emailed = false;
+    // 1 Jan 2027 (Peter): the alert comes from a PassCyber address. If that is ever refused, the old sender is tried, so an enquiry is never lost.
+    for (const from of ['PassCyber enquiries <alerts@passcyber.co.uk>', process.env.FROM_EMAIL]) {
+      try {
+        const r = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from,
+            to: process.env.NOTIFY_EMAIL,
+            reply_to: email,
+            subject: `${label} - ${band || 'result'}${score === null ? '' : ' (' + score + ')'} - ${email}`,
+            text
+          })
+        });
+        results.emailed = r.ok;
+      } catch (e) {
+        results.emailed = false;
+      }
+      if (results.emailed) break;
     }
   }
 
