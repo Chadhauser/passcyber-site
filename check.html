@@ -24,7 +24,8 @@
   a:focus-visible,button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 
   header{border-bottom:1px solid var(--line)}
-  .top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:620px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:620px;margin:0 auto;flex-wrap:wrap;gap:12px 20px}
+  .brand{display:block;line-height:0}.brand img{display:block;width:193px;height:54px}
   .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
   .brand b{color:var(--go)}
   .top small{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
@@ -97,12 +98,13 @@
 <meta property="og:site_name" content="PassCyber">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Free Cyber Essentials Readiness Check — PassCyber", "description": "Answer eleven plain-English questions and get an instant readiness report against the five Cyber Essentials controls — including the three rules that fail a submission outright under Danzell (v3.3). Free, two minutes.", "url": "https://passcyber.co.uk/check", "isPartOf": {"@type": "WebSite", "name": "PassCyber", "url": "https://passcyber.co.uk/"}, "publisher": {"@type": "Organization", "name": "Edwards Bros (Spaldwick) Ltd", "url": "https://www.edwardsbros.co.uk/"}}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
 <header>
   <div class="top">
-    <a href="/" class="brand">Pass<b>Cyber</b></a>
+    <a href="/" class="brand"><img src="/logo.svg" alt="PassCyber" width="193" height="54"></a>
     <small>Readiness Check</small>
   </div>
 </header>

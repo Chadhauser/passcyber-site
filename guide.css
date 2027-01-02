@@ -19,7 +19,8 @@ a{color:var(--go-deep)}
 a:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 
 header.top{border-bottom:1px solid var(--line);background:var(--paper)}
-.top-inner{max-width:1040px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.top-inner{max-width:1040px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.brand{display:block;line-height:0}.brand img{display:block;width:193px;height:54px}
 .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
 .brand b{color:var(--go)}
 .top-inner nav{display:flex;gap:22px}

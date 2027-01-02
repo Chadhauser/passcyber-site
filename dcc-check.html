@@ -24,7 +24,8 @@
   a:focus-visible,button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
 
   header{border-bottom:1px solid var(--line)}
-  .top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:620px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;max-width:620px;margin:0 auto;flex-wrap:wrap;gap:12px 20px}
+  .brand{display:block;line-height:0}.brand img{display:block;width:193px;height:54px}
   .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
   .brand b{color:var(--go)}
   .top small{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--steel)}
@@ -104,12 +105,13 @@
 <meta property="og:url" content="https://passcyber.co.uk/dcc-check">
 <meta property="og:site_name" content="PassCyber">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Am I ready for DCC Level 0? Free check — PassCyber", "description": "Ten questions, two minutes: the GOV.UK Level 0 question set plus a Cyber Essentials scope check. See whether you could pass Defence Cyber Certification Level 0, then ask for a fixed quote.", "url": "https://passcyber.co.uk/dcc-check", "isPartOf": {"@type": "WebSite", "name": "PassCyber", "url": "https://passcyber.co.uk/"}, "publisher": {"@type": "Organization", "name": "Edwards Bros (Spaldwick) Ltd", "url": "https://www.edwardsbros.co.uk/"}}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 
 <header>
   <div class="top">
-    <a href="/" class="brand">Pass<b>Cyber</b></a>
+    <a href="/" class="brand"><img src="/logo.svg" alt="PassCyber" width="193" height="54"></a>
     <small>DCC Level 0 Check</small>
   </div>
 </header>
