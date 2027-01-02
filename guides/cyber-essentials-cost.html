@@ -26,7 +26,7 @@
   table.fees td:last-child{text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--ink);white-space:nowrap}
 .related{margin:40px 0 8px;padding:22px 24px;border:1px solid rgba(0,0,0,.1);border-radius:8px;background:rgba(0,0,0,.02)}.related .rt{font-family:inherit;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:0 0 10px}.related ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}.related li{break-inside:avoid;margin:0 0 8px;font-size:16px}.related a{text-decoration:none;border-bottom:1px solid rgba(0,0,0,.25)}@media(max-width:600px){.related ul{columns:1}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How much does Cyber Essentials cost in 2026? Fees by size, Plus, and the real total","description":"The certification fee, what remediation really costs, and the free insurance most organisations miss.","datePublished":"2026-08-23","dateModified":"2026-12-26","inLanguage":"en-GB","mainEntityOfPage":{"@type":"WebPage","@id":"https://passcyber.co.uk/guides/cyber-essentials-cost"},"author":{"@type":"Person","name":"Peter Edwards"},"publisher":{"@type":"Organization","name":"PassCyber","url":"https://passcyber.co.uk"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How much does Cyber Essentials cost in 2026? Fees by size, Plus, and the real total","description":"The certification fee, what remediation really costs, and the free insurance most organisations miss.","datePublished":"2026-08-23","dateModified":"2027-01-02","inLanguage":"en-GB","mainEntityOfPage":{"@type":"WebPage","@id":"https://passcyber.co.uk/guides/cyber-essentials-cost"},"author":{"@type":"Person","name":"Peter Edwards"},"publisher":{"@type":"Organization","name":"PassCyber","url":"https://passcyber.co.uk"}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much does Cyber Essentials cost?","acceptedAnswer":{"@type":"Answer","text":"The certification fee is set by IASME according to organisation size and starts at £320 plus VAT for the smallest organisations, rising to around £600 plus VAT for the largest. That fee covers the assessment and the certificate. The total cost also includes any remediation work needed to meet the five controls, which for most small organisations is configuration time rather than new equipment."}},
@@ -36,6 +36,8 @@
 {"@type":"Question","name":"Is Cyber Essentials worth it?","acceptedAnswer":{"@type":"Answer","text":"It depends on what is asking for it. The certificate is not a legal requirement for most organisations, but customers and some public-sector buyers make it a condition of a contract. Certifying the whole organisation also brings IASME-arranged cyber liability insurance for eligible organisations with turnover under £20 million, and the preparation work closes the gaps the certificate tests for."}},
 {"@type":"Question","name":"Is there a discount on Cyber Essentials?","acceptedAnswer":{"@type":"Answer","text":"For some organisations, yes. GOV.UK says the Cyber Essentials First Step Fund offers a 75% discount on the cost of a certificate to small and medium-sized organisations applying for their first one. It runs until the end of March 2027 or until funding runs out, covers the assessment and certification where it is passed (it does not guarantee a pass), and is accessed through IASME's website or a certification body."}},
 {"@type":"Question","name":"Is Cyber Essentials free, and can you do it yourself?","acceptedAnswer":{"@type":"Answer","text":"The standard certificate is not free: the assessment fee is set by organisation size. The basic Cyber Essentials assessment is a self-assessment questionnaire that an organisation can complete itself without a consultant, and a certification body marks the answers. Cyber Essentials Plus adds technical testing of devices, so it costs more."}},
+{"@type":"Question","name":"How much does Cyber Essentials renewal cost?","acceptedAnswer":{"@type":"Answer","text":"Renewal is a fresh assessment, so it costs the IASME fee for your organisation's size band at the time you renew: the same bands as a first certification (£320 to £600 plus VAT), with no renewal discount. The certificate lasts twelve months. The First Step Fund discount is for first (new) certificates only."}},
+{"@type":"Question","name":"Did the April 2026 rules change the cost of Cyber Essentials?","acceptedAnswer":{"@type":"Answer","text":"Not the IASME fee bands. What changed from April 2026 is the question set (Requirements for IT Infrastructure v3.3, known as Danzell): multi-factor authentication on cloud services and applying critical and high-risk updates within 14 days are now outright failing points. The extra cost, where there is any, is remediation such as switching MFA on or replacing unsupported devices."}},
 {"@type":"Question","name":"How often do you have to renew Cyber Essentials?","acceptedAnswer":{"@type":"Answer","text":"Certification lasts twelve months and must be renewed annually, at the certification fee applicable at the time. Renewal is a fresh assessment rather than a rubber stamp, and the question set changes between scheme years, so the requirements at renewal may be stricter than those you originally certified against."}}
 ]}
 </script>
@@ -96,6 +98,12 @@
   <p>All IASME-licensed bodies issue the identical government-backed certificate, with the same NCSC <a href="/guides/cyber-essentials-logo">badge and logo</a> and the same twelve-month validity. What differs between them is price, turnaround speed, resubmission policy and how much help you get. If you are comparing quotes, you are comparing service — not the certificate.</p>
 </div>
 
+<h2>Did the April 2026 rules change the cost?</h2>
+
+<p>Not the fee. The IASME bands in the table above are the same ones. What changed from April 2026 is the question set: assessments now run against the Requirements for IT Infrastructure v3.3 (the "Danzell" question set). Two points now fail an assessment outright: multi-factor authentication missing on a cloud service that offers it, and critical or high-risk security updates not applied within 14 days of release. Both are in the <a href="/guides/cyber-essentials-mfa-requirements">MFA requirements guide</a> and the <a href="/guides/cyber-essentials-renewal">renewal guide</a>.</p>
+
+<p>So the cost risk has moved from the fee to remediation. An organisation that used to scrape through with MFA on some services, or with an out-of-support laptop, may now need the configuration time, or the replacement machine, described in the next section before it can pass.</p>
+
 <h2>The free insurance most organisations miss</h2>
 
 <p>UK organisations with turnover under £20 million that certify their <strong>whole organisation</strong> are automatically entitled to cyber liability insurance arranged through IASME, including 24/7 incident response support with technical, legal and crisis management help.</p>
@@ -131,6 +139,10 @@
 <p>Plus is not banded by headcount. It is priced by the size and complexity of the network, because an assessor has to carry out an independent technical audit. Market prices commonly run from around <strong>£1,500 to £3,000 plus VAT</strong>, and you need a valid base certification first — so the base fee is on top, not included.</p>
 
 <p>Get a quote based on your actual device numbers rather than a headline price. And read <a href="/guides/cyber-essentials-vs-plus">whether you need Plus at all</a> before budgeting for it, because most organisations asked for "Cyber Essentials" are being asked for the base certification.</p>
+
+<h2>How much does Cyber Essentials renewal cost?</h2>
+
+<p>The same fee bands as a first certification: £320, £440, £500 or £600 plus VAT depending on size, at the fee applying when you renew. There is no renewal discount, because renewal is a fresh assessment, and the certificate runs for twelve months. The First Step Fund discount described above is for first (new) certificates only. The <a href="/guides/cyber-essentials-renewal">renewal guide</a> covers what trips up businesses that passed last year.</p>
 
 <h2>Renewal, every year</h2>
 
